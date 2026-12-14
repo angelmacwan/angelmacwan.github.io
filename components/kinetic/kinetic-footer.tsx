@@ -35,38 +35,47 @@ export function KineticFooter() {
 
           {/* Massive Edge-to-Edge Interactive CTA */}
           <div className="py-4">
-            <button
-              onClick={() => copyEmail('armacwan@gmail.com')}
-              type="button"
-              className="footer-cta magnetic font-syne font-extrabold uppercase text-left w-full cursor-pointer"
-              title="Click to copy email address"
+            <a
+              href="mailto:armacwan@gmail.com?subject=Let%27s%20Build%20Together"
+              className="footer-cta group magnetic font-syne font-extrabold uppercase text-left cursor-pointer"
+              title="Email armacwan@gmail.com"
             >
               LET&apos;S{' '}
               <span className="font-serif-ed italic font-normal lowercase text-[var(--accent)]">
                 build
               </span>{' '}
-              &nearr;
-            </button>
+              <span className="inline-block transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5">
+                ↗
+              </span>
+            </a>
           </div>
 
           {/* Links & Attribution Strip */}
           <div className="mt-12 sm:mt-20 pt-8 hairline-t flex flex-col gap-6 md:flex-row md:items-center md:justify-between font-mono-tech text-xs">
             {/* Action Links */}
             <div className="flex flex-wrap items-center gap-6 text-[var(--muted)]">
-              <button
-                type="button"
-                onClick={() => copyEmail('armacwan@gmail.com')}
-                className="magnetic text-[var(--fg)] hover:text-[var(--accent)] transition-colors font-medium"
-              >
-                ARMACWAN@GMAIL.COM [COPY]
-              </button>
-              <button
-                type="button"
-                onClick={() => copyEmail('angel.macwan@ibm.com')}
+              <span className="inline-flex items-center gap-2">
+                <a
+                  href="mailto:armacwan@gmail.com?subject=Hello%20Angel"
+                  className="magnetic text-[var(--fg)] hover:text-[var(--accent)] transition-colors font-medium"
+                >
+                  ARMACWAN@GMAIL.COM ↗
+                </a>
+                <button
+                  type="button"
+                  onClick={() => copyEmail('armacwan@gmail.com')}
+                  className="magnetic text-[var(--muted)] hover:text-[var(--fg)] transition-colors cursor-pointer"
+                  aria-label="Copy armacwan@gmail.com to clipboard"
+                >
+                  [COPY]
+                </button>
+              </span>
+              <a
+                href="mailto:angel.macwan@ibm.com"
                 className="magnetic hover:text-[var(--fg)] transition-colors"
               >
-                IBM WORK EMAIL
-              </button>
+                IBM WORK EMAIL ↗
+              </a>
               <a
                 href="https://raw.githubusercontent.com/angelmacwan/resume/refs/heads/main/Angel%20Macwan.pdf"
                 target="_blank"

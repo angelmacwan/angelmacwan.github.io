@@ -81,17 +81,20 @@ export function CaseStudyTakeover({
     window.addEventListener('resize', resizeCanvas);
 
     let t = 0;
+    const activeProject = PROJECTS[projectIndex];
     const render = () => {
       t += 1;
-      renderProjectSimulation(
-        ctx,
-        width,
-        height,
-        projectIndex,
-        t * 16,
-        true,
-        pgState
-      );
+      if (activeProject) {
+        renderProjectSimulation(
+          ctx,
+          width,
+          height,
+          activeProject.id,
+          t * 16,
+          true,
+          pgState
+        );
+      }
       animId = requestAnimationFrame(render);
     };
 
@@ -194,24 +197,24 @@ export function CaseStudyTakeover({
 
             {/* Custom Interactive Controls Per Project */}
             <div className="flex flex-wrap items-center gap-3 font-mono-tech text-[11px]">
-              {/* 0: MGD */}
-              {projectIndex === 0 && (
+              {/* 1: Ocular Morphometrics AI */}
+              {project.id === 'mgd-ocular-morphometrics' && (
                 <>
                   <label className="flex items-center gap-2 text-white/80">
-                    CONFIDENCE{' '}
+                    GRADE{' '}
                     <span className="text-[var(--accent)] font-mono font-bold">
-                      {pgState.confThreshold.toFixed(2)}
+                      {pgState.severityGrade ?? 2}/4
                     </span>
                     <input
                       type="range"
-                      min="0.30"
-                      max="0.95"
-                      step="0.01"
-                      value={pgState.confThreshold}
+                      min="0"
+                      max="4"
+                      step="1"
+                      value={pgState.severityGrade ?? 2}
                       onChange={(e) =>
                         setPgState((prev) => ({
                           ...prev,
-                          confThreshold: parseFloat(e.target.value)
+                          severityGrade: parseInt(e.target.value, 10)
                         }))
                       }
                       className="studio-range w-24 sm:w-28"
@@ -222,37 +225,53 @@ export function CaseStudyTakeover({
                     onClick={() =>
                       setPgState((prev) => ({
                         ...prev,
-                        showVectors: !prev.showVectors
+                        showGradCam: !(prev.showGradCam ?? true)
+                      }))
+                    }
+                    className={`border px-2.5 py-1 transition-colors ${
+                      (pgState.showGradCam ?? true)
+                        ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
+                        : 'border-white/20 text-white hover:border-[var(--accent)]'
+                    }`}
+                  >
+                    GRAD-CAM: {(pgState.showGradCam ?? true) ? 'ON' : 'OFF'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setPgState((prev) => ({
+                        ...prev,
+                        showMasks: !(prev.showMasks ?? true)
                       }))
                     }
                     className="border border-white/20 px-2.5 py-1 text-white hover:border-[var(--accent)] transition-colors"
                   >
-                    VECTORS: {pgState.showVectors ? 'ON' : 'OFF'}
+                    MASKS: {(pgState.showMasks ?? true) ? 'ON' : 'OFF'}
                   </button>
                 </>
               )}
 
-              {/* 1: Disease-Gene */}
-              {projectIndex === 1 && (
+              {/* 2: Disease-Gene Literature NLP */}
+              {project.id === 'disease-gene-nlp' && (
                 <>
                   <label className="flex items-center gap-2 text-white/80">
                     CONFIDENCE{' '}
                     <span className="text-[var(--accent)] font-mono font-bold">
-                      {pgState.relationConfidence.toFixed(2)}
+                      {(pgState.relationConfidence ?? 0.72).toFixed(2)}
                     </span>
                     <input
                       type="range"
                       min="0.50"
                       max="0.98"
                       step="0.02"
-                      value={pgState.relationConfidence}
+                      value={pgState.relationConfidence ?? 0.72}
                       onChange={(e) =>
                         setPgState((prev) => ({
                           ...prev,
                           relationConfidence: parseFloat(e.target.value)
                         }))
                       }
-                      className="studio-range w-24 sm:w-28"
+                      className="studio-range w-20 sm:w-24"
                     />
                   </label>
                   <button
@@ -261,86 +280,84 @@ export function CaseStudyTakeover({
                       startTransition(() => {
                         setPgState((prev) => ({
                           ...prev,
-                          relationConfidence: prev.relationConfidence > 0.8 ? 0.65 : 0.88
+                          mergeAliases: !(prev.mergeAliases ?? true)
                         }));
                       });
                     }}
-                    className="border border-[var(--accent)] bg-[var(--accent)] text-white px-2.5 py-1 hover:opacity-90"
+                    className={`border px-2.5 py-1 transition-colors ${
+                      (pgState.mergeAliases ?? true)
+                        ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
+                        : 'border-white/20 text-white'
+                    }`}
                   >
-                    RELATION ATTRIBUTION
+                    ALIAS MERGE: {(pgState.mergeAliases ?? true) ? 'ON' : 'OFF'}
                   </button>
-                </>
-              )}
-
-              {/* 2: IBM Data Mesh */}
-              {projectIndex === 2 && (
-                <>
                   <button
                     type="button"
-                    onClick={() => {
-                      const newPackets = [
-                        { edge: 0, p: 0 },
-                        { edge: 1, p: 0.1 },
-                        { edge: 2, p: 0 },
-                        { edge: 3, p: 0.2 },
-                        { edge: 4, p: 0 }
-                      ];
-                      setPgState((prev) => ({
-                        ...prev,
-                        burstPackets: [...prev.burstPackets, ...newPackets]
-                      }));
-                    }}
-                    className="border border-[var(--accent)] bg-[var(--accent)] text-white px-2.5 py-1 hover:opacity-90"
-                  >
-                    + INJECT BURST TRAFFIC
-                  </button>
-                  <label className="flex items-center gap-2 text-white/80">
-                    CADENCE
-                    <input
-                      type="range"
-                      min="0.4"
-                      max="2.4"
-                      step="0.1"
-                      value={pgState.cadence}
-                      onChange={(e) =>
-                        setPgState((prev) => ({
+                    onClick={() =>
+                      setPgState((prev) => {
+                        const cur = prev.polarityFilter ?? 'ALL';
+                        return {
                           ...prev,
-                          cadence: parseFloat(e.target.value)
-                        }))
-                      }
-                      className="studio-range w-20"
-                    />
-                  </label>
+                          polarityFilter:
+                            cur === 'ALL'
+                              ? 'CAUSAL'
+                              : cur === 'CAUSAL'
+                              ? 'NON_CAUSAL'
+                              : 'ALL'
+                        };
+                      })
+                    }
+                    className="border border-white/20 px-2.5 py-1 text-white hover:border-[var(--accent)]"
+                  >
+                    LINK: {pgState.polarityFilter ?? 'ALL'}
+                  </button>
                 </>
               )}
 
-              {/* 3: Thallus */}
-              {projectIndex === 3 && (
+              {/* 3: Thallus OASIS Simulator */}
+              {project.id === 'thallus-social-simulation' && (
                 <>
                   <button
                     type="button"
                     onClick={() =>
                       setPgState((prev) => ({
                         ...prev,
-                        simulationRound: prev.simulationRound + 1
+                        simulationRound: (prev.simulationRound ?? 1) + 1
                       }))
                     }
                     className="border border-[var(--accent)] bg-[var(--accent)] text-white px-2.5 py-1 hover:opacity-90"
                   >
-                    STEP ROUND ({pgState.simulationRound}) &rarr;
+                    STEP ROUND ({pgState.simulationRound ?? 1}) &rarr;
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setPgState((prev) => ({
+                        ...prev,
+                        shockActive: !(prev.shockActive ?? true)
+                      }))
+                    }
+                    className={`border px-2.5 py-1 transition-colors ${
+                      (pgState.shockActive ?? true)
+                        ? 'border-[var(--accent)] text-[var(--accent)]'
+                        : 'border-white/20 text-white/70'
+                    }`}
+                  >
+                    LAYOFF SHOCK: {(pgState.shockActive ?? true) ? 'ON' : 'OFF'}
                   </button>
                   <label className="flex items-center gap-2 text-white/80">
                     AGENTS
                     <input
                       type="range"
-                      min="12"
-                      max="40"
-                      step="4"
-                      value={pgState.populationSize}
+                      min="100"
+                      max="1000"
+                      step="150"
+                      value={pgState.agentScaleK ?? 250}
                       onChange={(e) =>
                         setPgState((prev) => ({
                           ...prev,
-                          populationSize: parseInt(e.target.value, 10)
+                          agentScaleK: parseInt(e.target.value, 10)
                         }))
                       }
                       className="studio-range w-20"
@@ -349,60 +366,76 @@ export function CaseStudyTakeover({
                 </>
               )}
 
-              {/* 4: Pluto */}
-              {projectIndex === 4 && (
+              {/* 4: Pluto Visual Blueprints */}
+              {project.id === 'pluto-visual-pipeline' && (
                 <>
                   <button
                     type="button"
                     onClick={() =>
                       setPgState((prev) => ({
                         ...prev,
-                        executionProgress: (prev.executionProgress + 1) % 4
+                        executionProgress: ((prev.executionProgress ?? 2) + 1) % 4
                       }))
                     }
                     className="border border-[var(--accent)] bg-[var(--accent)] text-white px-2.5 py-1 hover:opacity-90"
                   >
-                    EXECUTE GRAPH CHECKPOINT &rarr;
+                    RUN IN IPYTHON &rarr;
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setPgState((prev) => {
+                        const cur = prev.selectedModel ?? 'XGBoost';
+                        return {
+                          ...prev,
+                          selectedModel:
+                            cur === 'XGBoost'
+                              ? 'PyTorch'
+                              : cur === 'PyTorch'
+                              ? 'RandomForest'
+                              : 'XGBoost'
+                        };
+                      })
+                    }
+                    className="border border-white/20 px-2.5 py-1 text-white hover:border-[var(--accent)]"
+                  >
+                    MODEL: {pgState.selectedModel ?? 'XGBoost'}
                   </button>
                 </>
               )}
 
               {/* 5: PrivateRAG */}
-              {projectIndex === 5 && (
-                <div className="flex items-center gap-1.5">
-                  {(['ANALYST', 'AUDITOR', 'ADMIN'] as const).map((r) => (
-                    <button
-                      key={r}
-                      type="button"
-                      onClick={() =>
-                        setPgState((prev) => ({ ...prev, userRole: r }))
-                      }
-                      className={`border px-2 py-0.5 ${
-                        pgState.userRole === r
-                          ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
-                          : 'border-white/20 text-white/70'
-                      }`}
-                    >
-                      {r}
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {/* 6: Evolutionary */}
-              {projectIndex === 6 && (
+              {project.id === 'enterprise-private-rag' && (
                 <>
+                  <div className="flex items-center gap-1.5">
+                    {(['EXECUTIVE', 'ANALYST', 'AUDITOR'] as const).map((r) => (
+                      <button
+                        key={r}
+                        type="button"
+                        onClick={() =>
+                          setPgState((prev) => ({ ...prev, userRole: r }))
+                        }
+                        className={`border px-2 py-0.5 ${
+                          (pgState.userRole ?? 'EXECUTIVE') === r
+                            ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
+                            : 'border-white/20 text-white/70'
+                        }`}
+                      >
+                        {r}
+                      </button>
+                    ))}
+                  </div>
                   <button
                     type="button"
                     onClick={() =>
                       setPgState((prev) => ({
                         ...prev,
-                        generation: prev.generation + 10
+                        modelMode: (prev.modelMode ?? 'BYOM') === 'BYOM' ? 'PLATFORM' : 'BYOM'
                       }))
                     }
-                    className="border border-[var(--accent)] bg-[var(--accent)] text-white px-2.5 py-1 hover:opacity-90"
+                    className="border border-white/20 px-2 py-0.5 text-white hover:border-[var(--accent)]"
                   >
-                    ADVANCE +10 GENS
+                    {pgState.modelMode ?? 'BYOM'}
                   </button>
                 </>
               )}
@@ -453,21 +486,30 @@ export function CaseStudyTakeover({
 
         {/* External Links Strip */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 font-mono-tech">
-          {project.githubUrl ? (
+          <div className="flex flex-wrap items-center gap-3">
+            {project.githubUrl ? (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="magnetic inline-flex items-center gap-2 border border-[var(--accent)] bg-[var(--accent)] text-white px-5 py-2.5 text-xs hover:opacity-90 transition-opacity"
+              >
+                <span>INSPECT CODE / SOURCE REPO</span>
+                <span>↗</span>
+              </a>
+            ) : (
+              <span className="text-[var(--muted)] text-xs">
+                RESEARCH REPOSITORY (PENDING PEER REVIEW PUBLICATION)
+              </span>
+            )}
             <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="magnetic inline-flex items-center gap-2 border border-[var(--accent)] bg-[var(--accent)] text-white px-5 py-2.5 text-xs hover:opacity-90 transition-opacity"
+              href={`mailto:armacwan@gmail.com?subject=${encodeURIComponent(`Regarding ${project.titlePrefix} ${project.titleItalic}`)}`}
+              className="magnetic inline-flex items-center gap-2 hairline-all px-5 py-2.5 text-xs text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
             >
-              <span>INSPECT CODE / SOURCE REPO</span>
-              <span>&nearr;</span>
+              <span>DISCUSS THIS WORK</span>
+              <span>↗</span>
             </a>
-          ) : (
-            <span className="text-[var(--muted)] text-xs">
-              RESEARCH REPOSITORY (PENDING PEER REVIEW PUBLICATION)
-            </span>
-          )}
+          </div>
 
           <button
             type="button"

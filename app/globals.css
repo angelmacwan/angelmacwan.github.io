@@ -211,8 +211,8 @@ input[type="range"].studio-range::-webkit-slider-thumb {
 .footer-cta {
   position: relative;
   display: inline-block;
-  font-size: clamp(3rem, 11vw, 10.5rem);
-  line-height: 0.92;
+  font-size: clamp(2.5rem, 9vw, 8.75rem);
+  line-height: 0.94;
   letter-spacing: -0.045em;
   transition: color 0.35s ease;
 }

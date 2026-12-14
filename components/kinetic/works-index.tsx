@@ -9,7 +9,7 @@ interface WorksIndexProps {
 }
 
 export function WorksIndex({ onSelectProject }: WorksIndexProps) {
-  const [filter, setFilter] = useState<'all' | 'bio' | 'data' | 'apps'>('all');
+  const [filter, setFilter] = useState<'all' | 'bio' | 'systems'>('all');
   const [hoveredProject, setHoveredProject] = useState<number | null>(null);
   const previewCanvasRef = useRef<HTMLCanvasElement>(null);
   const previewStageRef = useRef<HTMLDivElement>(null);
@@ -71,12 +71,13 @@ export function WorksIndex({ onSelectProject }: WorksIndexProps) {
         previewStageRef.current.style.transform = `translate3d(${stagePos.current.x}px, ${stagePos.current.y}px, 0) perspective(900px) rotateY(${stagePos.current.rotY}deg) rotateZ(${stagePos.current.rotZ}deg)`;
 
         const ctx = previewCanvasRef.current?.getContext('2d');
-        if (ctx) {
+        const activeProject = PROJECTS[hoveredProject];
+        if (ctx && activeProject) {
           renderProjectSimulation(
             ctx,
             360,
             230,
-            hoveredProject,
+            activeProject.id,
             t * 16,
             false,
             INITIAL_PG_STATE
@@ -176,29 +177,18 @@ export function WorksIndex({ onSelectProject }: WorksIndexProps) {
                 : 'text-[var(--muted)] hover:text-[var(--fg)]'
             }`}
           >
-            AI &amp; COMP-BIO [02]
+            COMP-BIO &amp; NLP [{PROJECTS.filter((p) => p.category === 'bio').length.toString().padStart(2, '0')}]
           </button>
           <button
             type="button"
-            onClick={() => setFilter('data')}
+            onClick={() => setFilter('systems')}
             className={`magnetic hairline-all px-3.5 py-2 font-mono-tech transition-colors ${
-              filter === 'data'
+              filter === 'systems'
                 ? 'bg-[var(--fg)] text-[var(--bg)] border-[var(--fg)]'
                 : 'text-[var(--muted)] hover:text-[var(--fg)]'
             }`}
           >
-            DATA SYSTEMS [02]
-          </button>
-          <button
-            type="button"
-            onClick={() => setFilter('apps')}
-            className={`magnetic hairline-all px-3.5 py-2 font-mono-tech transition-colors ${
-              filter === 'apps'
-                ? 'bg-[var(--fg)] text-[var(--bg)] border-[var(--fg)]'
-                : 'text-[var(--muted)] hover:text-[var(--fg)]'
-            }`}
-          >
-            AGENTIC &amp; LAB [03]
+            AI PLATFORMS &amp; AGENTS [{PROJECTS.filter((p) => p.category === 'systems').length.toString().padStart(2, '0')}]
           </button>
         </div>
       </div>
@@ -253,7 +243,7 @@ export function WorksIndex({ onSelectProject }: WorksIndexProps) {
               <div className="md:col-span-1 font-mono-tech text-[var(--muted)] md:text-right flex items-center justify-between md:justify-end gap-2">
                 <span>{project.year.split('–')[0]}</span>
                 <span className="md:hidden text-[var(--accent)] font-bold">
-                  INSPECT &nearr;
+                  INSPECT ↗
                 </span>
               </div>
             </article>

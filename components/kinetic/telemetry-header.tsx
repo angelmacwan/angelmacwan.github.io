@@ -115,6 +115,13 @@ export function TelemetryHeader({ onInvertToggle }: TelemetryHeaderProps) {
           >
             TOOLKIT
           </a>
+          <a
+            href="mailto:armacwan@gmail.com?subject=Hello%20Angel"
+            className="magnetic hidden sm:inline-flex items-center gap-1 font-mono-tech text-[var(--accent)] hover:text-[var(--fg)] transition-colors"
+          >
+            <span>CONTACT</span>
+            <span>↗</span>
+          </a>
           <button
             onClick={handleInvert}
             type="button"

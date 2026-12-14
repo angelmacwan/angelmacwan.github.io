@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { SKILLS_MATRIX } from '@/lib/portfolio-data';
+import { RECOGNITIONS, SKILLS_MATRIX } from '@/lib/portfolio-data';
 
 export function SkillsMatrix() {
   const sections = [
@@ -13,6 +13,26 @@ export function SkillsMatrix() {
 
   return (
     <section id="skills" className="mx-auto max-w-[1440px] px-4 sm:px-8 py-16 sm:py-24 hairline-t">
+      {/* Recognition & Credentials Strip */}
+      <div className="mb-14 grid grid-cols-1 md:grid-cols-3 gap-4">
+        {RECOGNITIONS.map((rec) => (
+          <div
+            key={rec.title}
+            className="hairline-all p-5 bg-[var(--bg-elevated)]/40 flex flex-col justify-between gap-2"
+          >
+            <div className="font-mono-tech text-[10px] text-[var(--accent)] font-semibold">
+              {rec.tag}
+            </div>
+            <div className="font-syne text-lg sm:text-xl font-bold uppercase tracking-tight text-[var(--fg)]">
+              {rec.title}
+            </div>
+            <div className="font-mono-tech text-xs text-[var(--muted)]">
+              {rec.detail}
+            </div>
+          </div>
+        ))}
+      </div>
+
       <div className="pb-8 hairline-b flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
           <div className="font-mono-tech text-[var(--muted)] mb-2">03 / CAPABILITIES</div>

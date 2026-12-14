@@ -47,15 +47,15 @@ export function MarqueeTicker() {
 
   const items = [
     'IBM DATA ENGINEERING',
-    'COMPUTATIONAL BIOLOGY',
-    'MEIBOMIAN GLAND SEGMENTATION',
-    'THALLUS AGENT SIMULATION',
-    'PLUTO WORKFLOW BLUEPRINTS',
-    'ENTERPRISE PRIVATERAG',
-    'GENETIC ALGORITHMS & NEURAL AGENTS'
+    'GOOGLE HACKATHON PUNE · 1ST RUNNER-UP',
+    'OCULAR MEIBOGRAPHY & GRAD-CAM',
+    'DISEASE-GENE LITERATURE NLP',
+    'THALLUS OASIS SIMULATION',
+    'PLUTO VISUAL ML BLUEPRINTS',
+    'ENTERPRISE PRIVATERAG'
   ];
 
-  const phrase = items.join(' — ') + ' — ';
+  const phrase = items.join(' / ') + ' / ';
 
   return (
     <div

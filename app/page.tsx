@@ -60,20 +60,27 @@ export default function Home() {
                 <strong className="font-medium text-[var(--fg)]">
                   Data Engineer at IBM
                 </strong>{' '}
-                architecting scalable cloud data platforms across Snowflake, Databricks, and AWS.{' '}
-                <strong className="font-medium text-[var(--fg)]">
-                  AI &amp; Computational Biology researcher
-                </strong>{' '}
-                engineering clinical vision models for ocular morphometrics and biomedical NLP. Creator of{' '}
-                <strong className="font-medium text-[var(--fg)]">Thallus</strong>{' '}
-                and agentic intelligence systems.
+                working on cloud data pipelines and governance across Snowflake,
+                Databricks, and AWS. Outside of work, I research applied ML for
+                clinical ophthalmology imaging and biomedical literature mining,
+                and build open-source tooling around visual ML workflows,
+                enterprise RAG, and multi-agent simulation.
               </p>
             </div>
 
-            <div className="md:col-span-4 flex md:justify-end items-center gap-4">
+            <div className="md:col-span-4 flex flex-wrap md:justify-end items-center gap-3">
+              <a
+                href="mailto:armacwan@gmail.com?subject=Let%27s%20Build%20Together"
+                className="magnetic group inline-flex items-center gap-2.5 border border-[var(--accent)] bg-[var(--accent)] px-5 py-3 font-mono-tech text-white hover:bg-transparent hover:text-[var(--accent)] transition-all duration-300"
+              >
+                <span>GET IN TOUCH</span>
+                <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  ↗
+                </span>
+              </a>
               <a
                 href="#works"
-                className="magnetic group inline-flex items-center gap-3 hairline-all px-5 py-3 font-mono-tech text-[var(--fg)] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white transition-all duration-300"
+                className="magnetic group inline-flex items-center gap-2.5 hairline-all px-5 py-3 font-mono-tech text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all duration-300"
               >
                 <span>EXPLORE INDEX</span>
                 <span className="inline-block transition-transform duration-300 group-hover:translate-y-0.5">

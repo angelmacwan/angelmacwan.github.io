@@ -900,21 +900,26 @@
 
       <!-- Massive Edge-to-Edge Interactive CTA -->
       <div class="py-4">
-        <button
+        <a
           id="footer-email-cta"
-          type="button"
+          href="mailto:armacwan@gmail.com?subject=Let%27s%20Build%20Together"
           class="footer-cta magnetic font-syne font-extrabold uppercase text-left"
-          title="Click to copy email address"
+          title="Email armacwan@gmail.com"
         >
           LET'S <span class="font-serif-ed italic font-normal lowercase">build</span> &nearr;
-        </button>
+        </a>
       </div>
 
       <div class="mt-12 sm:mt-20 pt-6 hairline-t flex flex-col gap-6 md:flex-row md:items-center md:justify-between font-mono-tech">
         <div class="flex flex-wrap items-center gap-6 text-[var(--muted)]">
-          <button type="button" onclick="copyEmail()" class="magnetic text-[var(--fg)] hover:text-[var(--accent)] transition-colors">
-            ANGEL.MACWAN@PROTON.ME [COPY]
-          </button>
+          <span class="inline-flex items-center gap-2">
+            <a href="mailto:armacwan@gmail.com" class="magnetic text-[var(--fg)] hover:text-[var(--accent)] transition-colors">
+              ARMACWAN@GMAIL.COM &nearr;
+            </a>
+            <button type="button" onclick="copyEmail()" class="magnetic hover:text-[var(--fg)] transition-colors">
+              [COPY]
+            </button>
+          </span>
           <a href="#works" onclick="showToast('OPENING GITHUB / @ANGELMACWAN'); return false;" class="magnetic hover:text-[var(--fg)] transition-colors">GITHUB</a>
           <a href="#works" onclick="showToast('OPENING GOOGLE SCHOLAR PROFILE'); return false;" class="magnetic hover:text-[var(--fg)] transition-colors">SCHOLAR</a>
           <a href="#works" onclick="showToast('OPENING LINKEDIN PROFILE'); return false;" class="magnetic hover:text-[var(--fg)] transition-colors">LINKEDIN</a>
@@ -1933,7 +1938,7 @@
       };
 
       window.copyEmail = function () {
-        const email = 'angel.macwan@proton.me';
+        const email = 'armacwan@gmail.com';
         try {
           const ta = document.createElement('textarea');
           ta.value = email;
@@ -1949,7 +1954,6 @@
         }
       };
 
-      document.getElementById('footer-email-cta').addEventListener('click', window.copyEmail);
       document.getElementById('btn-back-top').addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
