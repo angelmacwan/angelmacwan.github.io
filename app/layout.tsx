@@ -1,43 +1,44 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
-import TargetCursor from '@/components/ui/target-cursor';
-
-const geistSans = Geist({
-	variable: '--font-geist-sans',
-	subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-	variable: '--font-geist-mono',
-	subsets: ['latin'],
-});
+import { FilmGrain } from '@/components/kinetic/film-grain';
+import { MagneticCursor } from '@/components/kinetic/magnetic-cursor';
 
 export const metadata: Metadata = {
-	title: 'Angel Macwan Data Scientist',
-	description:
-		'Portfolio of Angel Macwan - Data Scientist and Data Engineer at IBM specializing in Deep Learning, NLP, and AI Automation',
+  title: 'Angel Macwan | Data Systems, Biological AI & Agentic Architectures',
+  description:
+    'Data Engineer at IBM working on cloud data pipelines and governance across Snowflake, Databricks, and AWS. Researching applied ML in clinical ophthalmology imaging and biomedical literature mining, and building tooling for visual ML workflows, enterprise RAG, and multi-agent simulation.',
+  keywords: [
+    'Angel Macwan',
+    'Data Engineer',
+    'IBM',
+    'Google Hackathon Pune',
+    'Computational Biology',
+    'Meibomian Gland',
+    'Ocular Morphometrics',
+    'Grad-CAM',
+    'Biomedical NLP',
+    'Disease Gene Association',
+    'Snowflake',
+    'Databricks',
+    'Thallus',
+    'OASIS Engine',
+    'Pluto',
+    'PrivateRAG'
+  ]
 };
 
 export default function RootLayout({
-	children,
+  children
 }: Readonly<{
-	children: React.ReactNode;
+  children: React.ReactNode;
 }>) {
-	return (
-		<html lang="en">
-			<body
-				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-			>
-				<TargetCursor
-					targetSelector='a, button, input[type="submit"], input[type="button"], .clickable, .cursor-target'
-					spinDuration={2}
-					hoverDuration={0.2}
-					hideDefaultCursor={true}
-					parallaxOn={true}
-				/>
-				{children}
-			</body>
-		</html>
-	);
+  return (
+    <html lang="en" data-mode="dark">
+      <body className="antialiased selection:bg-[#FF3B00] selection:text-white">
+        <FilmGrain />
+        <MagneticCursor />
+        {children}
+      </body>
+    </html>
+  );
 }
